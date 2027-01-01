@@ -50,6 +50,7 @@ a{color:inherit;text-decoration:none}
 .btn.p{background:var(--navy);color:#fff}.btn.s{background:var(--teal-pale);color:var(--teal)}.btn.y{background:var(--yellow);color:var(--ink)}
 .lock{background:#fff;border-radius:16px;padding:20px 18px;margin:12px 0;text-align:center}.lock h5{font-size:18px;margin-bottom:6px}.lock p{font-size:14px;color:var(--gray);margin-bottom:12px}.lock form{display:flex;gap:8px;justify-content:center}.lock input{font-size:20px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;width:130px;text-align:center;letter-spacing:4px;font-family:inherit}.lock .err{color:#C0392B;font-size:14px;margin-top:8px;min-height:18px}.pv{font-size:12px;font-weight:800;color:#fff;background:var(--navy);border-radius:20px;padding:3px 9px;margin-left:6px}
 footer{text-align:center;color:var(--gray);font-size:13px;padding:30px 20px 40px;line-height:1.7}
+.set{background:#fff;border:3px solid var(--navy);border-radius:18px;padding:18px 16px;margin-bottom:22px}.set h2{font-size:20px;font-weight:900;margin-bottom:12px}.set a{display:flex;align-items:center;gap:12px;background:var(--yellow);border-radius:14px;padding:14px;font-weight:800;font-size:16px;margin-top:10px}.set a b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}.set a span{flex:1}
 /* viewer */
 .vw{position:fixed;inset:0;background:rgba(10,14,22,.95);z-index:20;display:none;overflow-y:auto}
 .vw.open{display:block}
@@ -76,6 +77,13 @@ footer{text-align:center;color:var(--gray);font-size:13px;padding:30px 20px 40px
 
 <main class="wrap">
 <div class="tip">🔒 <b>무료</b> 표시 자료는 누구나 전체를 볼 수 있고, 나머지는 <b>앞부분</b>을 미리 볼 수 있어요. <b>전체 자료</b>는 비밀번호를 넣으면 열려요. 비밀번호는 강의 때 안내하거나 <b>인스타 DM(@antenalab.kr)</b>으로 알려 드려요.<br>📱 열린 자료는 이미지를 <b>꾹 눌러 '이미지 저장'</b>하면 사진첩에 들어가요.</div>
+
+<section class="set">
+<h2>1월 2일 면접 준비 3종 세트 · 무료</h2>
+<a href="files/interview_ready.pdf" download="1_면접준비_체크표.pdf"><b>1</b><span>면접 준비 체크표 (PDF)</span>⬇ 받기</a>
+<a href="files/january_check31.png" download="2_31일_챌린지_체크표.png"><b>2</b><span>31일 챌린지 체크표</span>⬇ 받기</a>
+<a href="img/calendar.jpg" download="3_면접_용기_달력.jpg"><b>3</b><span>면접 용기 달력</span>⬇ 받기</a>
+</section>
 
 <div class="chips" id="chips">
 <button class="chip on" data-f="all">전체</button>
@@ -110,9 +118,11 @@ footer{text-align:center;color:var(--gray);font-size:13px;padding:30px 20px 40px
 <script>
 const K={'면접':'k1','자기소개서·이력서':'k2','부모님·선생님':'k3','습관·달력':'k4'};
 const D=[
-{s:'pass10',f:1,c:'면접',t:'면접관이 알려 주는 2027 합격 문장 10',d:'매일 아침 소리 내어 읽으면 면접장에서 먼저 나오는 문장들',n:12},
+{s:'ready',f:1,c:'면접',t:'① 면접 준비, 언제부터? 3단계 체크표',d:'면접 준비 3종 세트 ①. 시기별로 준비하고 내 답을 적어요',n:11,x:[['PDF 받기','files/interview_ready.pdf']]},
+{s:'challenge',f:1,c:'습관·달력',t:'② 1월 합격 습관 챌린지 · 31일 체크표',d:'하루 문장 1개, 행동 1개. 체크표와 31일 스토리를 함께 받으세요',n:2,x:[['체크표 받기','files/january_check31.png'],['31일 스토리 전체 (zip)','files/january_story31.zip']]},
+{s:'calendar',f:1,c:'습관·달력',t:'③ 2027 근안쌤 면접 용기 달력',d:'한 달에 한 문장, 12달 면접 응원 달력',n:15},
+{s:'pass10',c:'면접',t:'면접관이 알려 주는 2027 합격 문장 10',d:'매일 아침 소리 내어 읽으면 면접장에서 먼저 나오는 문장들',n:12},
 {s:'q50',c:'면접',t:'면접관이 정리한 공기업 면접 질문 50',d:'자주 나오는 5가지 유형 × 10문항, 전체 목록',n:10},
-{s:'challenge',f:1,c:'습관·달력',t:'1월 합격 습관 챌린지 · 31일 체크표',d:'하루 문장 1개, 행동 1개. 체크표와 31일 스토리를 함께 받으세요',n:2,x:[['체크표 받기','files/january_check31.png'],['31일 스토리 전체 (zip)','files/january_story31.zip']]},
 {s:'work',c:'면접',t:'일은 잘하는데 왜 면접에서 떨어질까?',d:'이미 가진 경험을 면접관 귀에 들리게 말하는 법',n:8},
 {s:'note5',c:'면접',t:'질문하기 전에 이미 점수 매기는 순간',d:'문 열고 앉기까지, 입실 4단계',n:8},
 {s:'note6',c:'면접',t:'"단점이 뭔가요?" 감점 답변 vs 합격 답변',d:'단점 → 장면 → 행동 → 변화 순서로 답하기',n:8},
@@ -123,9 +133,8 @@ const D=[
 {s:'note3',c:'자기소개서·이력서',t:"자소서에 '성실'을 쓰면 안 되는 이유",d:'누구나 쓰는 단어 대신 행동으로 보여 주기',n:8},
 {s:'hangul',c:'자기소개서·이력서',t:'자소서에서 점수 깎는 표현 7가지',d:'상투어 3가지와 자주 틀리는 맞춤법 4가지',n:8},
 {s:'resume',c:'자기소개서·이력서',t:'경력이 없어도 이력서는 채울 수 있습니다',d:'실습·교육·봉사·꾸준히 해 온 일로 경력란 채우기',n:8},
-{s:'parents',f:1,c:'부모님·선생님',t:'면접관인 제가 부모님께 꼭 드리고 싶은 말',d:'집에서 오늘 저녁 해 볼 수 있는 면접 연습',n:8},
-{s:'strength',f:1,c:'부모님·선생님',t:'우리 아이 강점 찾는 질문 5개',d:'"부족한 점" 말고 "잘하는 점"부터 찾는 대화',n:8},
-{s:'calendar',f:1,c:'습관·달력',t:'2027 근안쌤 면접 용기 달력',d:'한 달에 한 문장, 12달 면접 응원 달력',n:15}
+{s:'parents',c:'부모님·선생님',t:'면접관인 제가 부모님께 꼭 드리고 싶은 말',d:'집에서 오늘 저녁 해 볼 수 있는 면접 연습',n:8},
+{s:'strength',c:'부모님·선생님',t:'우리 아이 강점 찾는 질문 5개',d:'"부족한 점" 말고 "잘하는 점"부터 찾는 대화',n:8}
 ];
 const g=document.getElementById('grid');
 function draw(f){g.innerHTML='';D.filter(o=>f==='all'||o.c===f).forEach(o=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<img src="img/${o.s}_t.jpg" alt="${o.t}" loading="lazy"><div class="b"><span class="kind ${K[o.c]}">${o.c}</span>${o.f?'<span class="pv" style="background:#0B6E70">무료</span>':''}<h3>${o.t}</h3><p>${o.d}</p><div class="n">${o.f?`전체 ${o.n}장 무료 공개 · 크게 보기 →`:`3장 미리보기 · 전체 ${o.n}장 🔒`}</div></div>`;b.onclick=()=>openV(o);g.appendChild(b)})}
