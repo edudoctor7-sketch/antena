@@ -48,6 +48,7 @@ a{color:inherit;text-decoration:none}
 .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:12px 18px;border-radius:12px;font-weight:800;font-size:15px;border:0;cursor:pointer;font-family:inherit}
 .btn.p{background:var(--navy);color:#fff}.btn.s{background:var(--teal-pale);color:var(--teal)}.btn.y{background:var(--yellow);color:var(--ink)}
+.lock{background:#fff;border-radius:16px;padding:20px 18px;margin:12px 0;text-align:center}.lock h5{font-size:18px;margin-bottom:6px}.lock p{font-size:14px;color:var(--gray);margin-bottom:12px}.lock form{display:flex;gap:8px;justify-content:center}.lock input{font-size:20px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;width:130px;text-align:center;letter-spacing:4px;font-family:inherit}.lock .err{color:#C0392B;font-size:14px;margin-top:8px;min-height:18px}.pv{font-size:12px;font-weight:800;color:#fff;background:var(--navy);border-radius:20px;padding:3px 9px;margin-left:6px}
 footer{text-align:center;color:var(--gray);font-size:13px;padding:30px 20px 40px;line-height:1.7}
 /* viewer */
 .vw{position:fixed;inset:0;background:rgba(10,14,22,.95);z-index:20;display:none;overflow-y:auto}
@@ -67,14 +68,14 @@ footer{text-align:center;color:var(--gray);font-size:13px;padding:30px 20px 40px
 <header class="top"><div class="in"><a class="logo" href="https://antena.kr/">안테나랩<small>근안쌤 자료실</small></a><a class="home" href="https://antena.kr/">홈페이지 ↗</a></div></header>
 
 <section class="hero"><div class="in">
-<span class="tag">무료 · 저장해서 쓰세요</span>
+<span class="tag">미리보기 무료 · 전체는 비밀번호</span>
 <h1>인스타에서 보신 자료,<br><em>여기 다 모아 뒀어요</em></h1>
 <p>면접·자기소개서·이력서 준비 자료를 장애학생, 부모님, 선생님이 바로 보고 저장할 수 있게 정리했습니다.</p>
 <p class="who">공기업·공무원 면접관 | 장애인 취업코칭 10년차 · 평생교육학 박사 김근안</p>
 </div></section>
 
 <main class="wrap">
-<div class="tip">📱 <b>휴대폰에서는</b> 자료를 열고 이미지를 <b>꾹 눌러 '이미지 저장'</b>하면 사진첩에 들어가요. 컴퓨터에서는 <b>'이미지 내려받기'</b> 버튼을 누르세요.</div>
+<div class="tip">🔒 <b>무료</b> 표시 자료는 누구나 전체를 볼 수 있고, 나머지는 <b>앞부분</b>을 미리 볼 수 있어요. <b>전체 자료</b>는 비밀번호를 넣으면 열려요. 비밀번호는 강의 때 안내하거나 <b>인스타 DM(@antenalab.kr)</b>으로 알려 드려요.<br>📱 열린 자료는 이미지를 <b>꾹 눌러 '이미지 저장'</b>하면 사진첩에 들어가요.</div>
 
 <div class="chips" id="chips">
 <button class="chip on" data-f="all">전체</button>
@@ -103,15 +104,15 @@ footer{text-align:center;color:var(--gray);font-size:13px;padding:30px 20px 40px
 <div class="bar"><h4 id="vt"></h4><button class="close" id="vc">닫기 ✕</button></div>
 <div class="dl" id="vd"></div>
 <p class="hint">이미지를 꾹 누르면 저장할 수 있어요 · 아래로 넘겨 보세요</p>
-<img id="vi" alt="">
+<img id="vi" alt=""><div id="vl"></div>
 </div></div>
 
 <script>
 const K={'면접':'k1','자기소개서·이력서':'k2','부모님·선생님':'k3','습관·달력':'k4'};
 const D=[
-{s:'pass10',c:'면접',t:'면접관이 알려 주는 2027 합격 문장 10',d:'매일 아침 소리 내어 읽으면 면접장에서 먼저 나오는 문장들',n:12},
+{s:'pass10',f:1,c:'면접',t:'면접관이 알려 주는 2027 합격 문장 10',d:'매일 아침 소리 내어 읽으면 면접장에서 먼저 나오는 문장들',n:12},
 {s:'q50',c:'면접',t:'면접관이 정리한 공기업 면접 질문 50',d:'자주 나오는 5가지 유형 × 10문항, 전체 목록',n:10},
-{s:'challenge',c:'습관·달력',t:'1월 합격 습관 챌린지 · 31일 체크표',d:'하루 문장 1개, 행동 1개. 체크표와 31일 스토리를 함께 받으세요',n:2,x:[['체크표만 받기','files/january_check31.png'],['31일 스토리 전체 (zip)','files/january_story31.zip']]},
+{s:'challenge',f:1,c:'습관·달력',t:'1월 합격 습관 챌린지 · 31일 체크표',d:'하루 문장 1개, 행동 1개. 체크표와 31일 스토리를 함께 받으세요',n:2,x:[['체크표 받기','files/january_check31.png'],['31일 스토리 전체 (zip)','files/january_story31.zip']]},
 {s:'work',c:'면접',t:'일은 잘하는데 왜 면접에서 떨어질까?',d:'이미 가진 경험을 면접관 귀에 들리게 말하는 법',n:8},
 {s:'note5',c:'면접',t:'질문하기 전에 이미 점수 매기는 순간',d:'문 열고 앉기까지, 입실 4단계',n:8},
 {s:'note6',c:'면접',t:'"단점이 뭔가요?" 감점 답변 vs 합격 답변',d:'단점 → 장면 → 행동 → 변화 순서로 답하기',n:8},
@@ -122,15 +123,25 @@ const D=[
 {s:'note3',c:'자기소개서·이력서',t:"자소서에 '성실'을 쓰면 안 되는 이유",d:'누구나 쓰는 단어 대신 행동으로 보여 주기',n:8},
 {s:'hangul',c:'자기소개서·이력서',t:'자소서에서 점수 깎는 표현 7가지',d:'상투어 3가지와 자주 틀리는 맞춤법 4가지',n:8},
 {s:'resume',c:'자기소개서·이력서',t:'경력이 없어도 이력서는 채울 수 있습니다',d:'실습·교육·봉사·꾸준히 해 온 일로 경력란 채우기',n:8},
-{s:'parents',c:'부모님·선생님',t:'면접관인 제가 부모님께 꼭 드리고 싶은 말',d:'집에서 오늘 저녁 해 볼 수 있는 면접 연습',n:8},
-{s:'strength',c:'부모님·선생님',t:'우리 아이 강점 찾는 질문 5개',d:'"부족한 점" 말고 "잘하는 점"부터 찾는 대화',n:8},
-{s:'calendar',c:'습관·달력',t:'2027 근안쌤 면접 용기 달력',d:'한 달에 한 문장, 12달 면접 응원 달력',n:15}
+{s:'parents',f:1,c:'부모님·선생님',t:'면접관인 제가 부모님께 꼭 드리고 싶은 말',d:'집에서 오늘 저녁 해 볼 수 있는 면접 연습',n:8},
+{s:'strength',f:1,c:'부모님·선생님',t:'우리 아이 강점 찾는 질문 5개',d:'"부족한 점" 말고 "잘하는 점"부터 찾는 대화',n:8},
+{s:'calendar',f:1,c:'습관·달력',t:'2027 근안쌤 면접 용기 달력',d:'한 달에 한 문장, 12달 면접 응원 달력',n:15}
 ];
 const g=document.getElementById('grid');
-function draw(f){g.innerHTML='';D.filter(o=>f==='all'||o.c===f).forEach(o=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<img src="img/${o.s}_t.jpg" alt="${o.t}" loading="lazy"><div class="b"><span class="kind ${K[o.c]}">${o.c}</span><h3>${o.t}</h3><p>${o.d}</p><div class="n">${o.n}장 · 크게 보기 →</div></div>`;b.onclick=()=>openV(o);g.appendChild(b)})}
+function draw(f){g.innerHTML='';D.filter(o=>f==='all'||o.c===f).forEach(o=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<img src="img/${o.s}_t.jpg" alt="${o.t}" loading="lazy"><div class="b"><span class="kind ${K[o.c]}">${o.c}</span>${o.f?'<span class="pv" style="background:#0B6E70">무료</span>':''}<h3>${o.t}</h3><p>${o.d}</p><div class="n">${o.f?`전체 ${o.n}장 무료 공개 · 크게 보기 →`:`3장 미리보기 · 전체 ${o.n}장 🔒`}</div></div>`;b.onclick=()=>openV(o);g.appendChild(b)})}
 document.getElementById('chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));draw(c.dataset.f)};
 const vw=document.getElementById('vw');
-function openV(o){document.getElementById('vt').textContent=o.t;const vi=document.getElementById('vi');vi.src='img/'+o.s+'.jpg';vi.alt=o.t;let h=`<a class="btn y" href="img/${o.s}.jpg" download="근안쌤자료_${o.s}.jpg">⬇ 이미지 내려받기</a>`;(o.x||[]).forEach(([a,u])=>h+=`<a class="btn s" href="${u}" download>⬇ ${a}</a>`);document.getElementById('vd').innerHTML=h;vw.classList.add('open');vw.scrollTop=0;document.body.style.overflow='hidden';history.replaceState(null,'','#'+o.s)}
+const B={"2027-01": ["gn02XufGUUj+6gxvztTZug==", "HVZ8vinhGS/jqYsv", "kM+uj+MaQsLt2IQUQ+/BRRDiPJ7asQnGgOtHYTBayBqbc4TyrDJSPJQ="], "2027-02": ["AX/NYr6AFrQZORNhGdvqcQ==", "saTmi88aNDYgHPJ0", "tk4Zvl9FfEYGrXdaYE7OiLIKHSOGQKXQM3kZs0PDdQlQu1TghzNThks="], "2027-03": ["annAX/CWSLcvfYvirmjD0Q==", "ExnhTo8F1TgmSRep", "VvcW7tE3+upD7IcVpBMag822aEq2s65kLVP3ZHQQV4HlpD+Wy/zKj/I="], "2027-04": ["/xE3AIBJWA3z6TbIq/p2uA==", "hS4xTYhxNzp1K/o0", "uym22Yi/TJH1hnrsEDb2UQ77XammhcRwVQbbi9z0B+6yxTnT3Lub9dE="], "2027-05": ["T5AlyXql4SUypQs6e4kGAQ==", "kjoR+ES9H/J6SrRM", "pIHabEd9pPdF8pkQUVIIYQfSx12cEb5xwRjmarjWZlW8BlGVfefxidI="], "2027-06": ["RPa4uM7qeINIckAZQbqw8A==", "Mze0QVNEDx4RWlIm", "GTuNBs+77llqkUmQBmEVyXQVhwPOfTzF3PNNUZxo/OqiJ2GP0RcEykc="], "2027-07": ["SJgj+zc/AYaYCqInYlja3Q==", "F2gyJBcFbeB77G/b", "6QBb84D8/22bMDW4dYwR8Brg+7aSbFyQIoX0H+3xUYTdPXWQAQvSwvI="], "2027-08": ["UxHRMK59LZnmo5fAdj1xTQ==", "7YOkfcrusOBUPdun", "dHpyJRPqlfK00tno/c6EAYkWGtxvJKOAjRWoS5KFZ0zLG0WD3BnZEYU="], "2027-09": ["ojRsbdiT8pc/icqWKIxccw==", "CU3VRc4nFOTdQX4v", "CUYyUsnfRV3YHLnr0QnHubG7ZawVmEXEM2S2pJtpqf75wF2+fTjI2eo="], "2027-10": ["HKZv6NwfI+nvFzaoMB/zfA==", "jyc9tWit5/pDaMbU", "hH3jcSH3/quUdp8Qh5D1GhVyAl6XxaBN3Ip3BAZROnT3lHkTqjLzlP8="], "2027-11": ["yycCJ9XprIyjXvIFTFhhoA==", "F0tkiV+4BZkzQh7a", "OZc7JwS9+n0+5bEsv7wYu4Dfe9oJu75qAGv9A6sFCP3jepS2gCmiFlY="], "2027-12": ["dokwQvjVlk0tUtqCTvDpoA==", "q2Lj5EeW6hvjCvsU", "RylwaRej05lWRt7VrdtmCHmWwWq4ReaFJvjozi6mTrMm4NwYmdvGI+k="]};let KEY=null;
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+function ym(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit'}).formatToParts(new Date());return p.find(a=>a.type==='year').value+'-'+p.find(a=>a.type==='month').value}
+async function tryCode(code){const b=B[ym()];if(!b)return null;try{const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(b[0]),iterations:150000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(b[1])},k,b64(b[2]));return new TextDecoder().decode(pt)}catch(e){return null}}
+(async()=>{try{const c=localStorage.getItem('jaryo_code_'+ym());if(c){KEY=await tryCode(c)}}catch(e){}})();
+let CUR=null;
+function openV(o){CUR=o;document.getElementById('vt').textContent=o.t;const vi=document.getElementById('vi');const vd=document.getElementById('vd');const vl=document.getElementById('vl');
+if(o.f||KEY){const base=o.f?'img':KEY;vi.src=base+'/'+o.s+'.jpg';let h=`<a class="btn y" href="${base}/${o.s}.jpg" download="근안쌤자료_${o.s}.jpg">⬇ 이미지 내려받기</a>`;(o.x||[]).forEach(([a,u])=>h+=`<a class="btn s" href="${o.f?u:KEY+'/'+u}" download>⬇ ${a}</a>`);vd.innerHTML=h;vl.innerHTML=''}
+else{vi.src='img/'+o.s+'.jpg';vd.innerHTML='';vl.innerHTML=`<div class="lock"><h5>🔒 전체 ${o.n}장은 비밀번호로 열려요</h5><p>비밀번호는 강의 때 안내하거나<br>인스타 DM <b>@antenalab.kr</b>으로 알려 드려요.</p><form id="lf"><input id="lc" inputmode="numeric" maxlength="8" placeholder="비밀번호" autocomplete="off"><button class="btn p" type="submit">열기</button></form><div class="err" id="le"></div><a class="btn y" style="margin-top:6px" href="https://ig.me/m/antenalab.kr" target="_blank" rel="noopener">인스타 DM으로 문의하기</a></div>`;
+document.getElementById('lf').onsubmit=async e=>{e.preventDefault();const c=document.getElementById('lc').value.trim();document.getElementById('le').textContent='확인 중…';const k=await tryCode(c);if(k){KEY=k;try{localStorage.setItem('jaryo_code_'+ym(),c)}catch(_){}openV(CUR)}else{document.getElementById('le').textContent='비밀번호가 맞지 않아요. 이번 달 비밀번호를 확인해 주세요.'}}}
+vi.alt=o.t;vw.classList.add('open');vw.scrollTop=0;document.body.style.overflow='hidden';history.replaceState(null,'','#'+o.s)}
 function closeV(){vw.classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname)}
 document.getElementById('vc').onclick=closeV;vw.onclick=e=>{if(e.target===vw||e.target.classList.contains('box'))closeV()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
 draw('all');
